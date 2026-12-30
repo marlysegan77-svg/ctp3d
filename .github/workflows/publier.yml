@@ -1,0 +1,26 @@
+name: Galerie
+# Chaque publication de l'application arrive sous forme de ticket.
+# Ce travail vérifie l'image, puis met à jour la branche « galerie » que lisent l'application et le site.
+on:
+  issues:
+    types: [opened, reopened, closed, deleted, labeled, unlabeled]
+  schedule:
+    - cron: "*/30 * * * *" # les j'aime et les signalements
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: galerie
+  cancel-in-progress: false
+jobs:
+  galerie:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: node .github/scripts/publier.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # « oui » : rien ne paraît avant que tu mettes l'étiquette « ok » sur le ticket
+          VALIDER: "non"
