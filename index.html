@@ -1,0 +1,63 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CTP3D, la galerie</title><meta name="description" content="Les personnages créés avec CTP3D, publiés par celles et ceux qui les ont faits."><meta name="author" content="Marly Segan"><meta name="theme-color" content="#FFFEF9">
+<link rel="icon" href="logo.svg"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700&family=Gabarito&display=swap">
+<style>
+:root{--papier:#FFFEF9;--encre:#26262F;--gris:#6B6A70;--filet:#E2DCD0;--creme:#F3EEE5;--bleu:#2F717B;--pale:#DFEBEB}
+*{box-sizing:border-box;margin:0}html{-webkit-text-size-adjust:100%}
+body{background:var(--papier);color:var(--encre);font:500 16px/1.45 Figtree,system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}a{color:inherit}
+:focus-visible{outline:3px solid var(--bleu);outline-offset:3px;border-radius:8px}
+.haut,main,footer{width:min(1180px,100%);margin-inline:auto;padding-inline:max(20px,env(safe-area-inset-left))}
+.haut{padding-top:max(28px,env(safe-area-inset-top));display:flex;align-items:flex-end;gap:12px 28px;flex-wrap:wrap}
+.logo{font:46px/1 Gabarito,sans-serif;text-decoration:none;letter-spacing:-.01em}.logo b{font-weight:inherit;color:var(--bleu)}
+.haut p{color:var(--gris);max-width:34ch;padding-bottom:3px}
+.etat{margin-left:auto;display:flex;align-items:center;gap:9px;padding-bottom:3px;font-variant-numeric:tabular-nums}
+.etat i{width:9px;height:9px;border-radius:50%;background:var(--filet)}.etat.ok i{background:#3F9C74}.etat.non i{background:#C8553D}
+.filet{height:2px;background:var(--filet);margin-top:20px;position:relative;overflow:hidden}.filet::after{content:"";position:absolute;inset:0;background:var(--encre);transform:scaleX(0);transform-origin:left}.filet.neuf::after{animation:trait 1.1s cubic-bezier(.3,.7,.2,1)}
+@keyframes trait{0%{transform:scaleX(0)}70%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+main{flex:1;padding-block:24px 56px}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:26px 18px;list-style:none;padding:0}
+.carte{display:block;width:100%;text-align:left;padding:0}.carte img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:20px;background:var(--creme);transition:transform .25s}
+@media(hover:hover){.carte:hover img{transform:translateY(-4px)}}
+.nom{display:block;font-weight:700;margin-top:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.par{display:block;color:var(--gris);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.arrive{animation:pose .7s cubic-bezier(.2,.8,.2,1) both}@keyframes pose{from{opacity:0;transform:translateY(26px)}}
+.ligne{display:flex;align-items:flex-start;gap:8px;margin-top:10px}.ligne>div{flex:1;min-width:0}.ligne .nom{margin-top:0}.coeur{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 4px 0 10px;margin-top:-6px;font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}.coeur svg{width:21px;height:21px;fill:none;stroke:var(--encre);stroke-width:2;stroke-linejoin:round;transition:transform .2s}
+.tris{display:flex;gap:24px;padding-top:22px}.tris button{padding:6px 0;color:var(--gris);font-weight:700;border-bottom:3px solid transparent}.tris button[aria-pressed=true]{color:var(--encre);border-color:var(--bleu)}
+.vide{padding:12vh 0;max-width:30ch}.vide strong{display:block;font:30px/1.15 Gabarito,sans-serif;margin-bottom:10px;text-wrap:balance}.vide span{color:var(--gris)}
+[hidden]{display:none!important}
+dialog{border:0;padding:0;margin:auto;background:var(--papier);color:inherit;border-radius:26px;width:min(860px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto}dialog::backdrop{background:rgba(27,28,36,.55)}
+.vue{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.media>*{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;display:block;background:var(--creme)}
+.fiche{padding:30px 28px;display:flex;flex-direction:column}.fiche h2{font:34px/1.1 Gabarito,sans-serif;overflow-wrap:anywhere;padding-right:40px}.fiche p{color:var(--gris);margin-top:6px}
+.actions{margin-top:auto;padding-top:28px;display:grid;gap:10px;justify-items:start}.b{padding:13px 22px;border-radius:14px;background:var(--bleu);color:#fff;font-weight:700}.t{color:var(--gris);text-decoration:underline;text-underline-offset:3px;padding:8px 0;font-size:15px}
+.x{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;background:var(--papier);font-size:22px;line-height:1}
+footer{color:var(--gris);font-size:14px;padding-block:20px 28px;border-top:2px solid var(--filet)}
+@media(max-width:640px){.logo{font-size:40px}.etat{margin-left:0;width:100%}.grille{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.vue{grid-template-columns:1fr}.media>*{aspect-ratio:auto;max-height:62vh;object-fit:contain}.fiche{padding:20px 20px 24px}.carte img{border-radius:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+footer{display:flex;gap:6px 28px;flex-wrap:wrap;justify-content:space-between}footer strong{color:var(--encre);font-weight:700}
+.mince{font-size:14px;color:var(--gris);margin-top:14px!important}a.b,a.t{display:inline-block;text-decoration:none}a.t{text-decoration:underline}
+</style></head><body>
+<header class="haut"><a class="logo" href="./">CTP<b>3D</b></a><p>Les personnages créés dans l'application, publiés par celles et ceux qui les ont faits.</p><div class="etat" id="etat" role="status"><i></i><span>Connexion…</span></div></header>
+<div class="haut" style="padding-top:0"><div class="filet" id="filet" style="width:100%"></div></div>
+<nav class="haut tris" id="tris" aria-label="Trier la galerie" hidden><button data-t="" aria-pressed="true">Récents</button><button data-t="aimes" aria-pressed="false">Les plus aimés</button></nav>
+<main><div class="vide" id="vide" hidden><strong id="v1"></strong><span id="v2"></span></div><ul class="grille" id="grille"></ul></main>
+<footer><span>Une publication te gêne ? Ouvre-la et touche « Signaler ». Après plusieurs signalements, elle est masquée.</span><span>CTP3D, <strong>une création de Marly Segan</strong></span></footer>
+<dialog id="d"><button class="x" id="x" aria-label="Fermer">×</button><div class="vue"><div class="media" id="dm"></div><div class="fiche"><h2 id="dn"></h2><p id="dp"></p><p id="da"></p><div class="actions"><button class="b" id="dl">Partager le lien</button><a class="t" id="dc" target="_blank" rel="noopener">Aimer avec GitHub</a><a class="t" id="ds" target="_blank" rel="noopener">Signaler</a></div><p class="mince">Pour aimer, réagis avec ❤️ sur la page qui s'ouvre. Pour signaler, réagis avec 😕.</p></div></div></dialog>
+<script>
+// La galerie est lue dans la branche « galerie » du depot ; le depot se devine d'apres l'adresse du site.
+const h=location.hostname.split("."),DEPOT=location.hostname.endsWith(".github.io")?h[0]+"/"+(location.pathname.split("/")[1]||"ctp3d"):"marlysegan77-svg/ctp3d",SRC=new URLSearchParams(location.search).get("essai")==="1"&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?"/essai/":"https://raw.githubusercontent.com/"+DEPOT+"/galerie/";
+const $=i=>document.getElementById(i),G=$("grille"),vus=new Map;let tri="",dernier=null,ouvert=null;
+const quand=t=>{const s=Date.now()/1000-t;return s<60?"à l'instant":s<3600?`il y a ${s/60|0} min`:s<86400?`il y a ${s/3600|0} h`:new Date(t*1000).toLocaleDateString("fr-FR",{day:"numeric",month:"long"})},sous=a=>(a.auteur?"par "+a.auteur+", ":"")+quand(a.t),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const COEUR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5.5 15.8 2.5 12.4 2.5 8.7 2.5 5.9 4.7 4 7.1 4c2 0 3.7 1.1 4.9 3 1.2-1.9 2.9-3 4.9-3 2.4 0 4.6 1.9 4.6 4.7 0 3.7-3 7.1-9.5 11.8z"/></svg>';
+function carte(a,neuf){const l=el("li",neuf?"arrive":""),b=el("button","carte"),i=new Image,g=el("div","ligne"),d=el("div"),c=el("span","coeur");i.src=SRC+"images/"+a.id+".jpg";i.alt="Portrait de "+a.nom;i.loading="lazy";i.width=720;i.height=960;b.append(i);a.p=el("span","par",sous(a));d.append(el("span","nom",a.nom),a.p);c.innerHTML=COEUR+"<span></span>";a.c=c.lastChild;g.append(d,c);b.onclick=()=>voir(a);l.append(b,g);a.el=l;return l}
+const aimes=n=>n>1?n+" personnes l'aiment":n?"1 personne l'aime":"";
+function voir(a){ouvert=a;const i=new Image;i.src=SRC+"images/"+a.id+".jpg";i.alt="Portrait de "+a.nom;$("dm").replaceChildren(i);$("dn").textContent=a.nom;$("dp").textContent=sous(a);$("da").textContent=aimes(a.aimes);$("dl").textContent="Partager le lien";$("dc").href=$("ds").href="https://github.com/"+DEPOT+"/issues/"+a.id;history.replaceState(0,"","#"+a.id);if(!$("d").open)$("d").showModal()}
+$("d").addEventListener("close",()=>{ouvert=null;history.replaceState(0,"",location.pathname+location.search)});$("x").onclick=()=>$("d").close();$("d").onclick=e=>{if(e.target===$("d"))$("d").close()};
+$("dl").onclick=async()=>{const u=location.href;try{if(navigator.share)await navigator.share({title:ouvert.nom,url:u});else{await navigator.clipboard.writeText(u);$("dl").textContent="Lien copié"}}catch(e){if(e.name!=="AbortError")$("dl").textContent=u}};
+function etat(ok){const n=vus.size,e=$("etat");e.className="etat "+(ok?"ok":"non");e.lastElementChild.textContent=ok?n?`${n} personnage${n>1?"s":""}`:"En ligne":"Hors ligne, nouvel essai…"}
+function ranger(){const L=[...vus.values()].sort((a,b)=>tri&&a.aimes!==b.aimes?b.aimes-a.aimes:b.t-a.t);L.forEach((a,i)=>{if(G.children[i]!==a.el)G.insertBefore(a.el,G.children[i]||null)})}
+async function tic(){if(document.hidden)return;try{const r=await fetch(SRC+"index.txt",{cache:"no-cache"});if(!r.ok&&r.status!==404)throw 0;const t=r.ok?await r.text():"";if(t!==dernier){const prem=dernier===null,ids=new Set;let arrive=false;dernier=t;for(const l of t.split("\n")){const[id,nom,auteur,q,n]=l.split("\t");if(!/^\d{1,9}$/.test(id)||n==null)continue;ids.add(id);let a=vus.get(id);if(!a){a={id,nom,auteur,t:+q};vus.set(id,a);carte(a,!prem);arrive=true}a.aimes=+n||0;a.c.textContent=a.aimes}for(const[id,a]of vus)if(!ids.has(id)){a.el.remove();vus.delete(id)}ranger();if(arrive&&!prem){$("filet").classList.remove("neuf");void $("filet").offsetWidth;$("filet").classList.add("neuf")}
+ $("vide").hidden=vus.size>0;$("v1").textContent="La galerie attend son premier personnage.";$("v2").textContent="Dans l'application, ouvre ton profil, puis touche « Publier une image ».";$("tris").hidden=!vus.size}
+ for(const a of vus.values())a.p.textContent=sous(a);etat(1)}catch{etat(0)}}
+$("tris").onclick=e=>{const b=e.target.closest("button");if(!b)return;tri=b.dataset.t;for(const x of $("tris").children)x.setAttribute("aria-pressed",x===b);ranger()};
+const lien=()=>{const a=vus.get(location.hash.slice(1));if(a)voir(a)};(async()=>{await tic();lien();setInterval(tic,60000)})();addEventListener("hashchange",lien);document.addEventListener("visibilitychange",tic);
+</script></body></html>
